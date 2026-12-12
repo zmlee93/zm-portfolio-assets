@@ -25,3 +25,16 @@ No coverage in the North region, Tampines, Jurong West, Punggol, Woodlands or Yi
 2. Is the deviation larger in carparks close to food clusters than in purely residential ones?
 3. Does occupancy shift during heavy rain (riders log off → lots fill / bikes go home)?
 4. Flag stuck sensors (e.g. `lots_available` constant for 24h).
+
+## Historical camera pipeline (`scripts/camera_history.py`)
+LTA's public traffic cameras were switched off on 30 Jun 2026 (8 checkpoint/Sentosa cameras remain), but
+`api.data.gov.sg/v1/transport/traffic-images?date_time=` still serves the archive: ~87 cameras from 2017 to
+29 Jun 2026, images on `images.data.gov.sg`, frames refresh about every 2 min. 79 cameras are 1920x1080.
+
+- Detector: pretrained YOLO11s (COCO), 2x2 overlapping tiles at 1280px, about 1.2 s per frame on 4 CPUs.
+- Stores counts per frame plus every motorcycle/bicycle box (size, position). Images are not stored in the repo.
+- Known limits: motorcycles under ~30px (far field) are mostly missed, so build the index on a per-camera
+  near-field zone. Exclude checkpoint cameras (27xx Woodlands/BKE, 47xx Tuas/AYE): their traffic is dominated by
+  cross-border commuters.
+- HDB carpark history is also available (`carpark-availability?date_time=`): ~187 motorcycle-lot carparks in
+  Jan 2023, ~207 in May 2026, which overlaps the camera archive for calibration.
