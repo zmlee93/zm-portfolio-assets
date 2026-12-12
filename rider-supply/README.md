@@ -38,3 +38,16 @@ LTA's public traffic cameras were switched off on 30 Jun 2026 (8 checkpoint/Sent
   cross-border commuters.
 - HDB carpark history is also available (`carpark-availability?date_time=`): ~187 motorcycle-lot carparks in
   Jan 2023, ~207 in May 2026, which overlaps the camera archive for calibration.
+
+## Pilot findings (2026-12-12)
+Camera pilot: 18–23 May 2026, 13 slots/day, 79 HD cameras, YOLO11s; 69 of 91 timestamps done (Mon–Fri full).
+- Precision looked high in visual spot checks (all sampled crops were motorcycles). Recall is poor below ~30px.
+- Expressway motorcycles (checkpoints and Sentosa excluded) follow the **commuter** peak, not meal peaks:
+  ~15/slot at 11:30–13:00 (the daily low), ~50/slot at 18:00–18:30, then a cliff after 19:00 that also hits cars
+  (cars fall from ~1,050 to ~480 per slot by 19:30). That fits detection failing after dark, which cuts out the dinner peak. 
+- Visible delivery boxes are rare in lunch-time near-field crops; most top boxes are small personal cases.
+- Only 2 raining slots in the pilot week: not enough to test rain.
+
+HDB motorcycle lots: **not a live occupancy signal.** Across 27 historical timestamps (18, 19 and 24 May 2026,
+07:00–23:00) only 10 of 207 carparks changed `lots_available` at all; update timestamps refresh but values stay put.
+Car lots at the same carparks do move.
